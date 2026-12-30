@@ -201,3 +201,16 @@ button{font:inherit}
 .travel-scene.drive-stage-2 .roadside{filter:drop-shadow(0 0 12px #f5c78c)}
 .travel-scene.drive-stage-4 .roadside{height:50%;width:27%;background:linear-gradient(90deg,transparent,#153d2d 15% 85%,transparent)}
 @media(max-width:650px){.pixel-car{width:min(350px,88vw);bottom:6%}.vertical-road{height:79%}.vertical-road:before{left:13%}.vertical-road:after{right:13%}}
+.pixel-car {
+    width: min(850px, 98vw) !important;
+    height: 430px !important;
+    left: 50%;
+    bottom: 3%;
+    transform: translateX(-50%);
+}
+
+.pixel-car img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+}
