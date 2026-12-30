@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <title>Pixel Love Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">Happy New Year SAFSAF <span>♥</span></div>
+      <div class="top-note">A LITTLE ADVENTURE MADE FOR YOU</div>
+    </header>
+
+    <section class="scene scene-intro active" id="introScene">
+      <div class="intro-stars"></div>
+      <div class="intro-content">
+        <p class="eyebrow">PRESS PLAY TO BEGIN</p>
+        <div class="record-wrap" id="recordButton" role="button" tabindex="0" aria-label="Start the music and journey">
+          <div class="record">
+            <div class="record-grooves"></div>
+            <div class="record-sticker"><span>PLAY</span><small>SONG</small></div>
+          </div>
+          <div class="record-shadow"></div>
+        </div>
+        <h1>A JOURNEY<br>TO YOU</h1>
+        <p class="intro-caption">One song. One little adventure. One special surprise.</p>
+        <button class="pixel-button" id="startButton">START THE JOURNEY <span>▶</span></button>
+        <p class="tiny-note">TURN YOUR SOUND ON</p>
+      </div>
+    </section>
+
+    <section class="scene travel-scene" id="travelScene" aria-label="The road to the garden">
+      <div class="sky">
+        <div class="moon"></div>
+        <div class="pixel-star s1"></div><div class="pixel-star s2"></div><div class="pixel-star s3"></div>
+        <div class="pixel-star s4"></div><div class="pixel-star s5"></div><div class="pixel-star s6"></div>
+      </div>
+      <div class="scene-title"><span>LEVEL 01</span><strong>THE NIGHT DRIVE</strong></div>
+      <div class="dialogue-bubble travel-bubble" id="travelBubble">LET'S GO...<br>TAKE A DRIVE! <span>♥</span></div>
+      <div class="location-tag" id="locationTag">CITY LIGHTS</div>
+      <div class="road-horizon"></div>
+      <div class="distant-hills"></div>
+      <div class="roadside scenery-one"></div><div class="roadside scenery-two"></div>
+      <div class="road vertical-road">
+        <div class="road-line"></div>
+        <div class="road-dash"></div>
+      </div>
+      <div class="pixel-tree tree-a"><i></i></div>
+      <div class="pixel-tree tree-b"><i></i></div>
+      <div class="pixel-tree tree-c"><i></i></div>
+      <div class="pixel-boy" id="pixelBoy" aria-label="Pixel boy character">
+        <div class="boy-hair"></div><div class="boy-head"></div><div class="boy-body"></div>
+        <div class="boy-arm"></div><div class="boy-leg leg-one"></div><div class="boy-leg leg-two"></div>
+      </div>
+      <div class="pixel-car" id="pixelCar" aria-label="Detailed black BMW M5 E60 pixel-art car">
+        <img src="{{ url_for('static', filename='images/bmw-e60-pixel.svg') }}" alt="Detailed black BMW M5 E60 pixel-art car">
+      </div>
+      <div class="travel-message" id="travelMessage">Our little adventure is starting...</div>
+      <div class="travel-progress"><span id="travelProgress"></span></div>
+    </section>
+
+    <section class="scene garden-scene" id="gardenScene" aria-label="A flower garden at night">
+      <div class="garden-sky"><div class="garden-moon"></div><div class="garden-stars">✦　·　✧　·　✦　·　✧</div></div>
+      <div class="garden-heading"><span>LEVEL 02</span><h2>THE LITTLE GARDEN</h2><p>A quiet place, glowing just for you.</p></div>
+      <div class="dialogue-bubble garden-bubble" id="gardenBubble">WE MADE IT!<br>LET'S EXPLORE. ♥</div>
+      <div class="garden-lights"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="garden-ground"></div>
+      <div class="flower flower-one">✿</div><div class="flower flower-two">✿</div><div class="flower flower-three">✿</div>
+      <div class="flower flower-four">✿</div><div class="flower flower-five">✿</div><div class="flower flower-six">✿</div>
+      <div class="garden-bush bush-one"></div><div class="garden-bush bush-two"></div>
+      <div class="garden-boy pixel-boy garden-character" id="gardenCharacter"><div class="boy-hair"></div><div class="boy-head"></div><div class="boy-body"></div><div class="boy-arm"></div><div class="boy-leg leg-one"></div><div class="boy-leg leg-two"></div></div>
+      <div class="move-controls" aria-label="Move the character">
+        <button type="button" data-move="left" aria-label="Move left">◀</button>
+        <button type="button" data-move="up" aria-label="Move up">▲</button>
+        <button type="button" data-move="down" aria-label="Move down">▼</button>
+        <button type="button" data-move="right" aria-label="Move right">▶</button>
+      </div>
+      <button class="treasure" id="treasureButton" aria-label="Open the surprise box">
+        <span class="treasure-spark">✦</span><span class="chest-lid"></span><span class="chest-base"></span><span class="chest-lock">♥</span>
+      </button>
+      <p class="chest-hint" id="chestHint">I THINK I FOUND A TREASURE!<br><b>WALK CLOSER, THEN CLICK</b></p>
+    </section>
+
+    <section class="scene letter-scene" id="letterScene" aria-label="The final letter">
+      <div class="petal-layer" id="petalLayer"></div>
+      <div class="letter-scene-heading" id="letterHeading">
+        <span>ONE LAST SURPRISE</span>
+        <h2>A LETTER FOR YOU</h2>
+      </div>
+      <div class="envelope-stage" id="envelopeStage">
+        <button class="pixel-envelope" id="envelopeButton" aria-label="Open the letter">
+          <span class="envelope-back"></span><span class="envelope-paper"></span>
+          <span class="envelope-front"></span><span class="envelope-flap"></span>
+          <span class="envelope-seal">♥</span>
+        </button>
+        <p class="envelope-label">TO: SOMEONE SPECIAL ♡</p>
+        <p class="envelope-hint">CLICK TO OPEN</p>
+      </div>
+      <article class="letter-paper" id="letterPaper">
+        <div class="paper-decoration">✿　✿　✿</div>
+        <h2>TO MY LOVLY ONE</h2>
+        <p class="arabic-letter" id="arabicLetter" dir="rtl"></p>
+        <p class="english-signature" id="englishSignature" dir="ltr"></p>
+        <div class="paper-bottom">MADE WITH LOVE ♡</div>
+      </article>
+      <button class="restart-button" id="restartButton">PLAY AGAIN ↻</button>
+    </section>
+
+    <footer class="footer">A SMALL WORLD, MADE WITH A LOT OF HEART <span>♥</span></footer>
+  </main>
+
+  <!-- Add your own MP3 file as static/music/song.mp3 -->
+  <audio id="journeyAudio" preload="auto">
+    <source src="{{ url_for('static', filename='music/song.mp3') }}" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
